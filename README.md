@@ -35,7 +35,7 @@ Can traditional machine learning models tell a cat from a dog without relying on
 ---
 
 ## 3. Optimizing Sentiment Analysis for Offensive Social Media Language
-**Notebook:** [tweet_classification.ipynb](https://github.com/Nduka99/AppliedAl/blob/main/tweet_classification.ipynb)
+**Notebooks:** [tweet_classification.ipynb](https://github.com/Nduka99/AppliedAl/blob/main/tweet_classification.ipynb) and  [Deep_Learning_tweet_sentiment_analysis.ipynb](https://github.com/Nduka99/AppliedAl/blob/main/Deep_Learning_tweet_sentiment_analysis.ipynb)
 
 ### Overview
 This natural language processing challenge involved classifying 13,240 tweets into three categories: Not Offensive (NOT), Targeted Insult (TIN), and Untargeted Insult (UNT). The primary hurdle was extreme class imbalance, as the UNT category contained only 524 instances.
@@ -45,5 +45,6 @@ This natural language processing challenge involved classifying 13,240 tweets in
 ***Matrix Construction:** The most effective approach was a "kitchen-sink" matrix of 278 dimensions, combining TF-IDF, GloVe embeddings, and 28 specifically engineered signals.
 ***Two-Stage Pipeline:** Reframed the classification task into a two-stage binary pipeline to isolate the difficult UNT class. An XGBoost "gatekeeper" first separated NOT tweets from Offensive tweets. Then, a specialized CatBoost classifier split TIN from UNT using targeted class-weight optimization.
 ***Performance:** The final cascade model achieved an accuracy of 0.74 and an F1 Macro of 0.57.
-***Deep Learning Cascade Architecture:** Upgraded the pipeline to a hierarchical deep learning model to better capture semantic nuance. A standard RoBERTa "Gatekeeper" classifier handles the initial NOT vs. OFFENSIVE split, while a specialized SupConTweetClassifier (leveraging Supervised Contrastive Learning and BERTweet) strictly handles the OFFENSIVE subset to isolate the difficult UNT class from TIN.
+
+***Deep Learning Cascade Architecture:** Upgraded the pipeline to a hierarchical deep learning model to better capture semantic nuance. A RoBERTaTwitter "Gatekeeper" classifier handles the initial NOT vs. OFFENSIVE split, while a specialized SupConTweetClassifier (leveraging Supervised Contrastive Learning and BERTweet) strictly handles the OFFENSIVE subset to isolate the difficult UNT class from TIN.
 * **Advanced Optimization:** The deep learning pipeline incorporates rigorous threshold optimization (tuning the specialist threshold to 0.80) and explores hybrid architectures that concatenate the 28 engineered features directly with the BERT embeddings to maximize the final F1-Macro score. Final deep learning cascade model achieved an accuracy of 0.81 and an F1 Macro of 0.73
